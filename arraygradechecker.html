@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="bootstrap-5.0.2\bootstrap-5.0.2\dist\css\bootstrap.min.css">
+    <style>
+        .form-control{
+            width: 60%;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-control">
+        <h2 class="text-primary">ARRAY GRADE CHECKER</h2>
+        <label for="" class="text-primary">Enter Your Name: </label>
+        <input class="input-group" type="text" id="name">
+        
+        <label for="" class="text-primary">Test 1: </label>
+        <input class="input-group" type="number" id="test1" min="0" max="20">
+
+        <label for="" class="text-primary">Test 2: </label>
+        <input class="input-group" type="number" id="test2" min="0" max="20">
+
+        <label for="" class="text-primary">Exam: </label>
+        <input class="input-group" type="number" id="exam" min="0" max="60">
+        
+        <button class="btn btn-danger" onclick="gradechecker()">Grade</button>
+        <p id="result"></p>
+    </div>
+
+    <marquee><img src="candidate 1.jpg"></marquee>
+    <script src="bootstrap-5.0.2\bootstrap-5.0.2\dist\js\bootstrap.bundle.min.js"></script>
+    <script>
+        //Arrays
+        let array_name = [];
+        let array_test = [];
+        let array_exam = [];
+        let array_grade = [];
+
+        function gradechecker(){
+            document.getElementById('result').innerHTML = '';
+
+            //Variables
+            let name = document.getElementById('name').value;
+            let test1 = Number(document.getElementById('test1').value);
+            let test2 = Number(document.getElementById('test2').value);
+            let exam = Number(document.getElementById('exam').value);
+
+            var score = test1 + test2 + exam;
+            var result = document.getElementById('result');
+
+            //Pushing into arrays
+            array_name.push(name);
+            array_test.push(test1+test2);
+            array_exam.push(exam);
+
+            if(score >= 80 && score <= 100){
+                array_grade.push('A');
+            }
+            else if(score >= 70 && score < 80){
+                array_grade.push('B');
+            }
+            else if(score >= 60 && score < 70){
+                array_grade.push('C');
+            }
+            else if(score >= 50 && score < 60){
+                array_grade.push('D');
+            }
+            else if(score >= 40 && score < 50){
+                array_grade.push('E');
+            }
+            else if(score >= 0 && score < 40){
+                array_grade.push('F');
+            } 
+            else{
+                alert('Incorrect score');
+            } 
+            
+            for(i = 0; i < array_exam.length; i++){
+                var display_result = "Name: " + array_name[i] +" Test: "+ array_test[i] + " Exam: " + array_exam[i] + " Grade: "+ array_grade[i];
+                result.innerHTML += display_result + '<br>';
+            }
+        }
+    </script>
+</body>
+</html>
